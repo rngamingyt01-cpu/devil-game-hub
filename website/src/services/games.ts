@@ -2,8 +2,8 @@ import type { Game } from '../types';
 import { GAME_CATALOG_URL } from '../firebase';
 import { nativeCatalogGames } from '../games/registry';
 
-const CACHE_KEY = 'dgh_games_cache_v3';
-const OLD_CACHE_KEYS = ['dgh_games_cache_v2'];
+const CACHE_KEY = 'dgh_games_cache_v4';
+const OLD_CACHE_KEYS = ['dgh_games_cache_v2','dgh_games_cache_v3'];
 
 const base = import.meta.env.BASE_URL || './';
 
