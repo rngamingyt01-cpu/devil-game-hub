@@ -1,5 +1,29 @@
 {
   "version": 2,
-  "lastUpdated": "2026-12-11",
-  "games": []
+  "lastUpdated": "2026-12-12",
+  "games": [
+    {
+      "id": "ludo",
+      "title": "Ludo",
+      "description": "Classic Ludo board game. Race your tokens home before your opponents.",
+      "category": "Board",
+      "categories": ["Board", "Multiplayer"],
+      "thumbnailUrl": "",
+      "gameUrl": "https://ludo-mve717-preview.freebuff.site/",
+      "assetPath": "",
+      "type": "html5",
+      "isFeatured": true,
+      "isPopular": true,
+      "rating": 4.8,
+      "playsCount": 0,
+      "orientation": "portrait",
+      "version": 1,
+      "tags": ["ludo", "board", "multiplayer", "dice"],
+      "accent": "#7c3aed",
+      "art": "",
+      "icon": "",
+      "native": false,
+      "enabled": true
+    }
+  ]
 }

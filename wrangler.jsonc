@@ -4,7 +4,7 @@
 //   npx wrangler deploy
 {
   "name": "devil-game-hub",
-  "account_id": "7df79c9183226f48f57683dc3dee499b",
+  "account_id": "b2703dcfa5a9e6a5a5b690c48847817c",
   "compatibility_date": "2026-12-12",
   "assets": {
     "directory": "./website/dist",
