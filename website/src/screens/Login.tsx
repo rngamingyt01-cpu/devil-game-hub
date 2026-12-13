@@ -40,13 +40,13 @@ export default function Login() {
     const timers: number[] = [];
     const run = async () => {
       setProgress(35);
-      await pause(500);
+      await pause(1200);
       setStep(1);
       setProgress(70);
       await pause(500);
       setStep(2);
       setProgress(100);
-      await pause(600);
+      await pause(1600);
       setStep(3);
       sessionStorage.setItem(ANIM_FLAG, '1');
       navigate('/', { replace: true });

@@ -96,12 +96,9 @@ export const useAuth = create<AuthState>((set, get) => ({
     provider.setCustomParameters({ prompt: 'select_account' });
 
     try {
-      // A popup cannot be used inside an Android WebView, so use a full redirect there.
-      if (isAndroidWebView()) {
-        await signInWithRedirect(auth, provider);
-        return;
-      }
-      await signInWithPopup(auth, provider);
+      // Always use redirect flow so Google account selection happens in the same tab.
+      await signInWithRedirect(auth, provider);
+      return;
     } catch (err) {
       const code = (err as { code?: string }).code ?? '';
       if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
