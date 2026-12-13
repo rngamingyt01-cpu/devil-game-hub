@@ -9,3 +9,5 @@ website/.env.local
 
 # Freebuff
 .freebuff/
+
+website/.env
