@@ -5,7 +5,7 @@ compatibility_date = "2026-12-12"
 [[d1_databases]]
 binding = "DB"
 database_name = "devil_game_hub"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "c3253290-ea45-4bc4-a051-45e2077c8dd9"
 
 [vars]
 FIREBASE_PROJECT_ID = "devil-game-hub"
