@@ -4,7 +4,6 @@ import {
   deleteUser,
   getRedirectResult,
   onAuthStateChanged,
-  signInWithPopup,
   signInWithRedirect,
   signOut,
   updateProfile,
@@ -14,7 +13,6 @@ import { auth, firebaseConfigured } from '../firebase';
 import { syncUserProfile, resolveCustomUid, updateDisplayNameDocs } from '../services/users';
 import { goOfflineOnLogout, startPresence, stopPresence, removePresenceNode } from '../services/presence';
 import { deleteFriendshipData } from '../services/friends';
-import { isAndroidWebView } from '../lib/platform';
 import { recordAuthFailure } from '../lib/setupCheck';
 import { TEST_MODE, TEST_PROFILE, TEST_USER } from '../lib/testMode';
 import type { UserProfile } from '../types';
