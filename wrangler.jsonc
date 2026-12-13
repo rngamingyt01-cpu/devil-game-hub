@@ -1,11 +1,8 @@
-// Cloudflare Workers + static assets configuration for this repository.
-// Build the site first, then deploy from the repository root:
-//   cd website && npm ci && npm run build
-//   npx wrangler deploy
 {
   "name": "devil-game-hub",
   "account_id": "7df79c9183226f48f57683dc3dee499b",
   "compatibility_date": "2026-12-12",
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./website/dist",
     "not_found_handling": "single-page-application"
