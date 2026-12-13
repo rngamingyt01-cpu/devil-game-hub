@@ -24,10 +24,12 @@ export default function Login() {
   const started = useRef(false);
   const setup = checkFirebaseSetup();
 
-  // Already signed in: skip the animation on reloads, otherwise replay it once.
+  // Show login animation on every fresh sign-in.
+  const initialStatus = useRef(status);
   useEffect(() => {
     if (status !== 'signedIn') return;
-    if (sessionStorage.getItem(ANIM_FLAG) === '1') {
+    const reloadSkip = initialStatus.current === 'signedIn' && sessionStorage.getItem(ANIM_FLAG) === '1';
+    if (reloadSkip) {
       navigate('/', { replace: true });
       return;
     }
