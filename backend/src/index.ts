@@ -3,9 +3,13 @@ export interface Env {
   FIREBASE_PROJECT_ID: string;
 }
 
+const corsHeaders = (origin: string) => ({
+  'Access-Control-Allow-Origin': origin || '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+});
+
 async function verifyFirebaseToken(token: string, projectId: string): Promise<{ uid: string; email?: string } | null> {
-  // Lightweight verification: decode JWT payload and check issuer/audience/expiry.
-  // For production, verify signature against Google certs. This is a Phase 1 placeholder.
   try {
     const parts = token.split('.');
     if (parts.length !== 3) return null;
@@ -22,21 +26,25 @@ async function verifyFirebaseToken(token: string, projectId: string): Promise<{ 
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const origin = request.headers.get('origin') || '*';
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    }
     const url = new URL(request.url);
+    const headers = { 'content-type': 'application/json', ...corsHeaders(origin) };
     if (url.pathname === '/health') {
-      return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json' } });
+      return new Response(JSON.stringify({ ok: true }), { headers });
     }
     if (url.pathname === '/me') {
       const auth = request.headers.get('authorization') || '';
       const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-      if (!token) return new Response('Unauthorized', { status: 401 });
+      if (!token) return new Response('Unauthorized', { status: 401, headers: corsHeaders(origin) });
       const user = await verifyFirebaseToken(token, env.FIREBASE_PROJECT_ID);
-      if (!user) return new Response('Unauthorized', { status: 401 });
-      // Ensure user row exists
+      if (!user) return new Response('Unauthorized', { status: 401, headers: corsHeaders(origin) });
       await env.DB.prepare('INSERT OR IGNORE INTO users (uid, email, created_at, updated_at) VALUES (?, ?, ?, ?)')
         .bind(user.uid, user.email ?? null, Date.now(), Date.now()).run();
-      return new Response(JSON.stringify({ uid: user.uid, email: user.email }), { headers: { 'content-type': 'application/json' } });
+      return new Response(JSON.stringify({ uid: user.uid, email: user.email }), { headers });
     }
-    return new Response('Not found', { status: 404 });
+    return new Response('Not found', { status: 404, headers: corsHeaders(origin) });
   },
 };
