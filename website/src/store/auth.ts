@@ -74,7 +74,7 @@ export const useAuth = create<AuthState>((set, get) => ({
         return;
       }
       set({ status: 'signedIn', user, error: null });
-      (async () => { try { const t = await user.getIdToken(); await fetch("https://devil-game-hub-api.rngamingyt01.workers.dev/me", { headers: { Authorization: "Bearer " + t } }); } catch (e) { console.error("[backend] /me failed", e); } })();
+      (async () => { try { const t = await user.getIdToken(); await fetch("https://devil-game-hub-api.rngamingyt01.workers.dev/sync", { method: "POST", headers: { Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify({ displayName: user.displayName, photoUrl: user.photoURL }) }); } catch (e) { console.error("[backend] /me failed", e); } })();
       const profile = await syncUserProfile(user);
       startPresence(user);
       set({ profile });
